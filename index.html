@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Docsy — заполнение договора</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Блок 1. Вход по паролю (логика — в js/app.js, не менялась) -->
+<section id="gate" class="gate">
+  <div class="logo gate__logo"><svg class="logo__mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 4h12c8.3 0 14 5.7 14 14s-5.7 14-14 14H6z" fill="currentColor"/><path class="logo__hole" d="M14 12h4c3.6 0 6 2.4 6 6s-2.4 6-6 6h-4z"/></svg><span class="logo__word">Docsy</span></div>
+  <form id="gate-form" class="gate__box" autocomplete="off">
+    <div class="gate__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V8a4 4 0 0 0-8 0z"/></svg></div>
+    <h1 class="gate__title">Введите пароль</h1>
+    <label class="gate__label" for="gate-pass">Пароль</label>
+    <input class="gate__input" id="gate-pass" type="password" inputmode="numeric" autocomplete="off">
+    <button class="btn btn--primary" type="submit">Войти</button>
+    <p class="gate__error" id="gate-error" hidden>Неверный пароль</p>
+  </form>
+</section>
+
+<main id="app" class="app" hidden>
+<div class="page">
+
+  <!-- Шапка -->
+  <header class="site-header">
+    <div class="logo"><svg class="logo__mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 4h12c8.3 0 14 5.7 14 14s-5.7 14-14 14H6z" fill="currentColor"/><path class="logo__hole" d="M14 12h4c3.6 0 6 2.4 6 6s-2.4 6-6 6h-4z"/></svg><span class="logo__word">Docsy</span></div>
+    <span class="site-header__sep" aria-hidden="true"></span>
+    <span class="site-header__tagline">Автоматическое заполнение договоров</span>
+  </header>
+
+  <div class="intro">
+    <!-- Блок 2. Карточка юриста (данные — js/site-config.js) -->
+    <section class="card lawyer" aria-label="Юрист, подготовивший шаблон">
+      <div class="lawyer__photo" id="lawyer-photo" aria-hidden="true"></div>
+      <div class="lawyer__info">
+        <span class="pill" id="lawyer-badge"></span>
+        <p class="lawyer__name" id="lawyer-name"></p>
+        <p class="lawyer__role" id="lawyer-role"></p>
+        <div class="lawyer__contacts">
+          <a class="chip chip--outline" id="lawyer-phone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span id="lawyer-phone-text"></span></a>
+          <a class="chip" id="lawyer-telegram" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Telegram</a>
+          <a class="chip" id="lawyer-max" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>MAX</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок 3. Оригинал шаблона: показывается, когда файл есть в репозитории -->
+    <section class="card template-card" id="template-card" hidden>
+      <div class="template-card__head">
+        <div class="doc-icon" aria-hidden="true"><span class="doc-icon__sheet"></span><span class="doc-icon__badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span></div>
+        <h2 class="template-card__title">Шаблон договора</h2>
+      </div>
+      <a class="btn btn--outline" id="template-download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Скачать оригинал Word</a>
+    </section>
+  </div>
+
+  <!-- Блок 4. Баннер «Пробный период завершён»: появляется только с даты окончания -->
+  <section class="trial-banner" id="trial-banner" aria-label="Пробный период завершён" hidden>
+    <span class="trial-banner__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg></span>
+    <div class="trial-banner__body">
+      <h2 class="trial-banner__title">Пробный период завершён — <span data-trial-date></span></h2>
+      <p class="trial-banner__text">Чтобы продолжить автоматически заполнять договор, напишите нам в <a class="text-link" data-docsy-link="telegram" target="_blank" rel="noopener">Telegram</a><span data-docsy-or> или </span><a class="text-link" data-docsy-link="max" target="_blank" rel="noopener">MAX</a>.</p>
+    </div>
+    <button class="trial-banner__close" id="trial-close" type="button" aria-label="Закрыть уведомление"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </section>
+
+  <!-- Блок 5. Форма заполнения договора. Поля, порядок, id и классы — без изменений -->
+  <form id="form" class="form" novalidate>
+    <h1 class="form__title">Заполните договор</h1>
+    <p class="form__trial" id="form-trial" hidden>Автозаполнение работает до <strong class="form__trial-date" data-trial-date></strong><span class="form__trial-sep" aria-hidden="true">|</span><span class="form__trial-renew" data-docsy-renew>Продлить: <a class="text-link" data-docsy-link="telegram" target="_blank" rel="noopener">Телеграм</a><span data-docsy-or> или </span><a class="text-link" data-docsy-link="max" target="_blank" rel="noopener">Макс</a></span></p>
+    <h2 class="form__subtitle">Основные данные клиента</h2>
+
+    <div class="row">
+      <label class="row__label" for="f-no">Договор сегодня</label>
+      <div class="row__field row__field--inline">
+        <input class="input input--tiny" id="f-no" type="text" inputmode="numeric" value="1">
+        <span class="suffix">-й</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="row__label" for="f-date">Дата договора</label>
+      <div class="row__field row__field--inline">
+        <span class="suffix">«&nbsp;&nbsp;&nbsp;&nbsp;»</span>
+        <input class="input input--auto" id="f-date" type="text">
+        <span class="hint">число в договоре остаётся пустым — проставляется от руки</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="row">
+      <label class="row__label" for="f-fio">ФИО</label>
+      <div class="row__field"><input class="input" id="f-fio" type="text" autocomplete="name"></div>
+    </div>
+
+    <div class="row">
+      <label class="row__label" for="f-inn">ИНН</label>
+      <div class="row__field"><input class="input" id="f-inn" type="text" inputmode="numeric"></div>
+    </div>
+
+    <div class="row">
+      <label class="row__label" for="f-phone">Активная мобила</label>
+      <div class="row__field"><input class="input" id="f-phone" type="tel" inputmode="tel" autocomplete="tel"></div>
+    </div>
+
+    <div class="row">
+      <label class="row__label" for="f-address">Точный адрес объекта</label>
+      <div class="row__field"><input class="input" id="f-address" type="text"></div>
+    </div>
+
+    <div class="row">
+      <label class="row__label" for="f-area">Общая квадратура</label>
+      <div class="row__field row__field--inline">
+        <input class="input input--small" id="f-area" type="text" inputmode="decimal">
+        <span class="suffix">кв.м.</span>
+      </div>
+    </div>
+
+    <h2 class="form__subtitle">Услуги</h2>
+    <div id="services"></div>
+    <p class="combo-error" id="combo-error" hidden></p>
+
+    <hr class="divider">
+
+    <div class="row row--total">
+      <span class="row__label">Общая сумма</span>
+      <div class="row__field"><output class="input input--auto input--ro" id="t-sum">0</output><span class="suffix">₽</span></div>
+    </div>
+    <div class="row row--total">
+      <span class="row__label">Сумма прописью</span>
+      <div class="row__field"><output class="input input--auto input--ro input--wide" id="t-words">Ноль рублей 00 копеек</output></div>
+    </div>
+    <div class="row row--total">
+      <span class="row__label">Общий срок</span>
+      <div class="row__field"><output class="input input--auto input--ro" id="t-days">0</output><span class="suffix">раб. дней</span></div>
+    </div>
+
+    <p class="warnings" id="warnings" hidden></p>
+
+    <div class="actions">
+      <button class="btn btn--make btn--invalid" id="make" type="submit">Составить договор</button>
+      <span class="actions__msg" id="make-msg"></span>
+    </div>
+
+    <p class="form__privacy"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2h1a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zm2 0h8V8a4 4 0 0 0-8 0z"/></svg>Данные обрабатываются в вашем браузере</p>
+  </form>
+
+  <!-- Блок 6. Готовый договор: только Word -->
+  <section class="card result" id="result" hidden>
+    <div class="doc-icon doc-icon--ok" aria-hidden="true"><span class="doc-icon__sheet"></span><span class="doc-icon__badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+    <div class="result__text">
+      <h2 class="result__title">Договор готов</h2>
+      <p class="result__name" id="result-name"></p>
+    </div>
+    <button class="btn btn--primary btn--download" id="dl-word" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Скачать договор Word</button>
+  </section>
+
+</div>
+
+<!-- Подвал -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="logo logo--light"><svg class="logo__mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 4h12c8.3 0 14 5.7 14 14s-5.7 14-14 14H6z" fill="currentColor"/><path class="logo__hole" d="M14 12h4c3.6 0 6 2.4 6 6s-2.4 6-6 6h-4z"/></svg><span class="logo__word">Docsy</span></div>
+    <span class="site-footer__sep" aria-hidden="true"></span>
+    <span class="site-footer__tagline">Занимайся тем, что действительно любишь</span>
+  </div>
+</footer>
+</main>
+
+<script src="vendor/pizzip.min.js"></script>
+<script src="vendor/docxtemplater.js"></script>
+<script src="js/numberToWords.js"></script>
+<script src="js/pricing.js"></script>
+<script src="js/combinations.js"></script>
+<script src="js/numbering.js"></script>
+<script src="js/contract.js"></script>
+<script src="js/app.js"></script>
+<script src="js/site-config.js"></script>
+<script src="js/site-ui.js"></script>
+</body>
+</html>
